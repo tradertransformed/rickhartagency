@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rick Hart Agency</title>
+<meta name="description" content="Rick Hart Agency, San Angelo TX. Helping families protect what matters most. We are hiring.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;800&display=swap">
+<style>
+/* Layout: one column, two clear doors (families / join the team), a West Texas horizon band as the one flourish */
+:root{
+  --bg:#F5F7F8;
+  --surface:#FFFFFF;
+  --ink:#13232B;
+  --muted:#4E5F67;
+  --line:#D6DEE2;
+  --brand:#0E4A5C;      /* deep river teal */
+  --brand-ink:#FFFFFF;
+  --accent:#D9892B;     /* Concho sunset amber */
+  --accent-soft:#F6E3CC;
+  --note:#FFF4D6;
+  --note-ink:#5A4300;
+  --display:"Lexend", "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Lexend", "Trebuchet MS", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D171C; --surface:#13222A; --ink:#E7EEF1; --muted:#A4B4BB; --line:#24363F;
+    --brand:#5FB3C9; --brand-ink:#08161B; --accent:#F0A447; --accent-soft:#3A2A16;
+    --note:#3A3015; --note-ink:#F5DE9C; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D171C; --surface:#13222A; --ink:#E7EEF1; --muted:#A4B4BB; --line:#24363F;
+  --brand:#5FB3C9; --brand-ink:#08161B; --accent:#F0A447; --accent-soft:#3A2A16;
+  --note:#3A3015; --note-ink:#F5DE9C; color-scheme:dark;
+}
+*{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.05rem;line-height:1.65;font-weight:400}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--brand)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.draft{background:var(--note);color:var(--note-ink);font-size:.9rem}
+.draft .wrap{padding-block:.6rem}
+
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.1rem;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:.65rem;font-family:var(--display);font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+.mark svg{flex:none}
+nav.links{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.95rem}
+nav.links a{color:var(--muted);text-decoration:none}
+nav.links a:hover{color:var(--ink)}
+
+.hero .wrap{padding-block:3rem 2.5rem;display:grid;gap:1.5rem}
+.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);font-weight:800;max-width:16ch}
+.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:56ch}
+.ctas{display:flex;gap:.8rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.3rem;border-radius:999px;font-weight:500;text-decoration:none;font-size:1rem;border:2px solid var(--brand)}
+.btn.primary{background:var(--brand);color:var(--brand-ink)}
+.btn.ghost{color:var(--brand);background:transparent}
+
+.horizon{display:block;width:100%;height:auto;max-width:100%}
+
+section{padding-block:3.2rem}
+.sec-head{display:grid;gap:.6rem;margin-bottom:1.8rem}
+.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:700}
+.sec-head p{color:var(--muted);max-width:60ch}
+
+.families{background:var(--surface);border-block:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.item{padding:1.2rem 1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--bg);display:grid;gap:.4rem;min-width:0}
+.item h3{font-size:1.08rem;font-weight:500}
+.item p{color:var(--muted);font-size:.98rem}
+.item .ic{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;margin-top:2rem;counter-reset:s}
+.step{display:grid;gap:.35rem;min-width:0}
+.step b{font-family:var(--display);font-weight:700;font-size:1.05rem}
+.step b::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-size:.9rem;margin-right:.55rem}
+.step p{color:var(--muted);font-size:.98rem}
+
+.hiring .panel{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:start}
+@media (max-width:760px){.hiring .panel{grid-template-columns:1fr}}
+.hiring ul{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.hiring li{display:flex;gap:.7rem;align-items:flex-start}
+.hiring li::before{content:"";flex:none;width:.7rem;height:.7rem;margin-top:.55rem;border-radius:3px;background:var(--accent);transform:rotate(45deg)}
+.callout{background:var(--brand);color:var(--brand-ink);border-radius:18px;padding:1.6rem;display:grid;gap:.9rem}
+.callout h3{font-size:1.4rem;font-weight:700}
+.callout .btn{background:var(--brand-ink);color:var(--brand);border-color:var(--brand-ink);justify-self:start}
+
+.contact{background:var(--surface);border-top:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
+.cinfo{display:grid;gap:.25rem;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:14px;min-width:0}
+.cinfo .lbl{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.cinfo .val{font-weight:500;overflow-wrap:anywhere}
+.ph{background:var(--note);color:var(--note-ink);padding:0 .3rem;border-radius:4px}
+.socials{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+.socials a{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:.95rem}
+
+footer .wrap{padding-block:2rem;color:var(--muted);font-size:.88rem;display:grid;gap:.4rem}
+@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s ease}.btn:hover{transform:translateY(-1px)}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top" aria-label="Rick Hart Agency home">
+    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--brand)"/><path d="M7 22 L17 11 L27 22" fill="none" stroke="var(--brand-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="20" width="10" height="7" rx="1.5" fill="var(--accent)"/></svg>
+    Rick Hart Agency
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#families">For families</a>
+    <a href="#hiring">We're hiring</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</div></header>
+
+<main id="top">
+  <div class="hero"><div class="wrap">
+    <span class="eyebrow">San Angelo, Texas</span>
+    <h1>Helping families protect what matters most.</h1>
+    <p class="lead">I'm Rick Hart, a licensed benefits representative. I sit down with families, explain their options in plain words, and help them put the right protection in place. And we're growing, so if you want a career helping people, I'd like to talk.</p>
+    <div class="ctas">
+      <a class="btn primary" href="#contact">Book a free benefits review</a>
+      <a class="btn ghost" href="#hiring">Join the team</a>
+    </div>
+  </div></div>
+
+  <svg class="horizon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 L120 58 L210 64 L330 40 L420 52 L520 34 L640 50 L760 30 L860 46 L980 38 L1090 54 L1200 44 L1200 90 L0 90 Z" fill="var(--accent-soft)"/>
+    <path d="M0 80 L160 72 L300 78 L470 62 L610 74 L780 60 L930 72 L1080 64 L1200 70 L1200 90 L0 90 Z" fill="var(--line)"/>
+    <circle cx="905" cy="30" r="14" fill="var(--accent)"/>
+  </svg>
+
+  <section class="families" id="families"><div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">For families</span>
+      <h2>Coverage that makes sense for your household</h2>
+      <p>No pressure and no jargon. We look at what you already have, find the gaps, and talk through what would actually help.</p>
+    </div>
+    <div class="grid">
+      <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L17 5 V10 C17 14 14 17 10 18 C6 17 3 14 3 10 V5 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><h3>Life insurance</h3><p>Protect the people who count on your paycheck.</p></div>
+      <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 V17 M3 10 H17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><h3>Accident protection</h3><p>Help with the bills that pile up after an injury.</p></div>
+      <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="6" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 6 V4 H13 V6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><h3>Income protection</h3><p>Keep money coming in if you can't work for a while.</p></div>
+      <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17 C4 13 2 10 2 7 A4 4 0 0 1 10 5 A4 4 0 0 1 18 7 C18 10 16 13 10 17 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><h3>Living benefits</h3><p>Options that can help while you're still here, not only after.</p></div>
+    </div>
+    <div class="steps" aria-label="How it works">
+      <div class="step"><b>Reach out</b><p>Call, text or message me on social. Pick a time that works for you.</p></div>
+      <div class="step"><b>Free benefits review</b><p>About an hour, by video or in person. I explain everything in plain words.</p></div>
+      <div class="step"><b>You decide</b><p>You choose what fits your family and budget. I'm there for questions after.</p></div>
+    </div>
+  </div></section>
+
+  <section class="hiring" id="hiring"><div class="wrap">
+    <div class="panel">
+      <div>
+        <div class="sec-head">
+          <span class="eyebrow">We're hiring</span>
+          <h2>Build a career helping families</h2>
+          <p>We're looking for people who like talking with others and want work that matters. You'll learn from a team that trains and mentors new agents every week.</p>
+        </div>
+        <ul>
+          <li>Training and mentorship from people who've done the job</li>
+          <li>Work with families who want someone they can trust</li>
+          <li>A team that shows up, practices together and celebrates wins</li>
+        </ul>
+      </div>
+      <aside class="callout">
+        <h3>Curious? Let's talk.</h3>
+        <p>Send me a message with your name, where you're located and a little about yourself. I'll reach out to set up a short call.</p>
+        <a class="btn" href="#contact">Contact Rick</a>
+      </aside>
+    </div>
+  </div></section>
+
+  <section class="contact" id="contact"><div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Contact</span>
+      <h2>Get in touch</h2>
+      <p>Whether you want a benefits review or want to hear about joining the team, reach out the way that's easiest for you.</p>
+    </div>
+    <div class="cards">
+      <div class="cinfo"><span class="lbl">Call or text</span><span class="val">737.275.5722</span></div>
+      <div class="cinfo"><span class="lbl">Based in</span><span class="val">San Angelo, Texas</span></div>
+    </div>
+    <div class="socials" aria-label="Social pages">
+      <a href="https://www.facebook.com/profile.php?id=61596839018428" target="_blank" rel="noopener">Facebook: Rick Hart Agency</a>
+      <a href="https://www.instagram.com/rick.hart.ao/" target="_blank" rel="noopener">Instagram: @rick.hart.ao</a>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>Rick Hart Agency · Licensed in Texas</span>
+  <span>© 2026 Rick Hart Agency</span>
+</div></footer>
+</body>
+</html>
