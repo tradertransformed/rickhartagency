@@ -67,6 +67,16 @@ nav.links a:hover{color:var(--ink)}
 .btn.ghost{color:var(--brand);background:transparent}
 
 .horizon{display:block;width:100%;height:auto;max-width:100%}
+.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center}
+.hero-logo{width:100%;max-width:340px;justify-self:end;aspect-ratio:1;border-radius:22px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden}
+.hero-logo img{display:block;width:100%;height:100%;object-fit:contain}
+@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-logo{justify-self:start;max-width:220px}}
+.team-logo{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.6rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.team-logo .chip{background:#fff;border-radius:10px;padding:.5rem .8rem;display:flex}
+.team-logo img{display:block;width:200px;max-width:100%;height:auto}
+.team-logo p{color:var(--muted);font-size:.95rem;flex:1 1 220px;margin:0}
+.foot-brand{display:flex;align-items:center;gap:.8rem}
+.foot-brand img{width:56px;height:56px;border-radius:10px;background:#000;flex:none}
 
 section{padding-block:3.2rem}
 .sec-head{display:grid;gap:.6rem;margin-bottom:1.8rem}
@@ -122,7 +132,8 @@ footer .wrap{padding-block:2rem;color:var(--muted);font-size:.88rem;display:grid
 </div></header>
 
 <main id="top">
-  <div class="hero"><div class="wrap">
+  <div class="hero"><div class="wrap hero-grid">
+    <div style="display:grid;gap:1.5rem;min-width:0">
     <span class="eyebrow">San Angelo, Texas</span>
     <h1>Helping families protect what matters most.</h1>
     <p class="lead">I'm Rick Hart, a licensed benefits representative. I sit down with families, explain their options in plain words, and help them put the right protection in place. And we're growing, so if you want a career helping people, I'd like to talk.</p>
@@ -130,6 +141,8 @@ footer .wrap{padding-block:2rem;color:var(--muted);font-size:.88rem;display:grid
       <a class="btn primary" href="#contact">Book a free benefits review</a>
       <a class="btn ghost" href="#hiring">Join the team</a>
     </div>
+    </div>
+    <div class="hero-logo"><img src="images/ao-globe-life-logo.jpg" width="447" height="447" alt="AO Globe Life. Protecting families. Building futures."></div>
   </div></div>
 
   <svg class="horizon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
@@ -170,6 +183,10 @@ footer .wrap{padding-block:2rem;color:var(--muted);font-size:.88rem;display:grid
           <li>Work with families who want someone they can trust</li>
           <li>A team that shows up, practices together and celebrates wins</li>
         </ul>
+        <div class="team-logo">
+          <span class="chip"><img src="images/globe-life-american-income-division-logo.png" width="738" height="231" alt="Globe Life, American Income Division"></span>
+          <p>Our team is part of Globe Life's American Income Division.</p>
+        </div>
       </div>
       <aside class="callout">
         <h3>Curious? Let's talk.</h3>
@@ -197,7 +214,7 @@ footer .wrap{padding-block:2rem;color:var(--muted);font-size:.88rem;display:grid
 </main>
 
 <footer><div class="wrap">
-  <span>Rick Hart Agency · Licensed in Texas</span>
+  <span class="foot-brand"><img src="images/ao-globe-life-logo.jpg" width="56" height="56" alt="AO Globe Life logo"><span>Rick Hart Agency · Licensed in Texas<br>Benefits representative with AO Globe Life</span></span>
   <span>© 2026 Rick Hart Agency</span>
 </div></footer>
 </body>
