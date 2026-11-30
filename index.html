@@ -2,220 +2,276 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Hart Group</title>
 <meta name="description" content="The Hart Group, San Angelo TX. Helping families protect what matters most. We are hiring.">
+<meta name="theme-color" content="#FFE9CC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap">
 <style>
-/* Layout: one column, two clear doors (families / join the team), a West Texas horizon band as the one flourish */
+/* Layout: a West Texas sunrise opens the page (sky, hills, a home, a family); below it, bright sections alternate white and warm sand; navy anchors the footer */
 :root{
-  --bg:#F5F7F8;
-  --surface:#FFFFFF;
-  --ink:#13232B;
-  --muted:#4E5F67;
-  --line:#D6DEE2;
-  --brand:#0E4A5C;      /* deep river teal */
-  --brand-ink:#FFFFFF;
-  --accent:#D9892B;     /* Concho sunset amber */
-  --accent-soft:#F6E3CC;
-  --note:#FFF4D6;
-  --note-ink:#5A4300;
-  --display:"Lexend", "Comic Sans MS", "Trebuchet MS", system-ui, sans-serif;
-  --body:"Lexend", "Trebuchet MS", system-ui, sans-serif;
+  color-scheme:light;
+  --ink:#16243A;        /* body text, deep navy */
+  --muted:#4D5B70;
+  --navy:#16406E;       /* trust: headings, footer */
+  --sky:#2F6FC0;        /* AO blue, links and icons */
+  --sun:#F4A227;        /* sunrise amber */
+  --coral:#E3603F;      /* main action */
+  --leaf:#3F9A4C;       /* life green */
+  --sand:#FFF6EA;
+  --line:#EADFCF;
+  --white:#FFFFFF;
+  --display:"Poppins","Trebuchet MS",system-ui,sans-serif;
+  --body:"Nunito","Trebuchet MS",system-ui,sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0D171C; --surface:#13222A; --ink:#E7EEF1; --muted:#A4B4BB; --line:#24363F;
-    --brand:#5FB3C9; --brand-ink:#08161B; --accent:#F0A447; --accent-soft:#3A2A16;
-    --note:#3A3015; --note-ink:#F5DE9C; color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0D171C; --surface:#13222A; --ink:#E7EEF1; --muted:#A4B4BB; --line:#24363F;
-  --brand:#5FB3C9; --brand-ink:#08161B; --accent:#F0A447; --accent-soft:#3A2A16;
-  --note:#3A3015; --note-ink:#F5DE9C; color-scheme:dark;
-}
-*{box-sizing:border-box}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.05rem;line-height:1.65;font-weight:400}
-.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px))}
-h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+body{background:var(--white);color:var(--ink);font-family:var(--body);font-size:1.07rem;line-height:1.7}
+img{max-width:100%}
+.wrap{max-width:1080px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0;color:var(--navy)}
 p{margin:0}
-a{color:var(--brand)}
-a:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+a{color:var(--sky)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
 
-.draft{background:var(--note);color:var(--note-ink);font-size:.9rem}
-.draft .wrap{padding-block:.6rem}
-
-header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.1rem;flex-wrap:wrap}
-.mark{display:flex;align-items:center;gap:.65rem;font-family:var(--display);font-weight:700;font-size:1.15rem;text-decoration:none;color:var(--ink)}
+/* Top bar */
+.top{position:relative;z-index:2}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem;flex-wrap:wrap}
+.mark{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--navy);font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:.02em}
 .mark svg{flex:none}
-nav.links{display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.95rem}
-nav.links a{color:var(--muted);text-decoration:none}
-nav.links a:hover{color:var(--ink)}
+.nav{display:flex;align-items:center;gap:1.3rem;flex-wrap:wrap}
+.nav a{color:var(--navy);text-decoration:none;font-weight:700;font-size:.98rem}
+.nav a:hover{color:var(--coral)}
+.nav .call{background:var(--white);border:2px solid var(--navy);border-radius:999px;padding:.4rem .95rem;white-space:nowrap}
+@media (max-width:700px){.nav .sec{display:none}}
 
-.hero .wrap{padding-block:3rem 2.5rem;display:grid;gap:1.5rem}
-.eyebrow{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700}
-.hero h1{font-size:clamp(2.1rem,5.5vw,3.6rem);font-weight:800;max-width:16ch}
-.hero p.lead{font-size:1.2rem;color:var(--muted);max-width:56ch}
+/* Hero */
+.hero{background:linear-gradient(180deg,#FFE3BF 0%,#FFF1DD 45%,#FFF8EE 100%);margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:env(safe-area-inset-top,0px);overflow:hidden}
+.hero-text{padding-block:2.2rem 0;display:grid;gap:1.3rem;position:relative;z-index:1}
+.eyebrow{font-family:var(--display);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--coral);font-weight:700}
+.hero h1{font-size:clamp(2.2rem,6vw,3.9rem);font-weight:800;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--leaf)}
+.hero .lead{font-size:1.18rem;color:#3C4A5E;max-width:54ch}
 .ctas{display:flex;gap:.8rem;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.85rem 1.3rem;border-radius:999px;font-weight:500;text-decoration:none;font-size:1rem;border:2px solid var(--brand)}
-.btn.primary{background:var(--brand);color:var(--brand-ink)}
-.btn.ghost{color:var(--brand);background:transparent}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.9rem 1.4rem;border-radius:999px;font-family:var(--display);font-weight:600;font-size:1rem;text-decoration:none;border:2px solid transparent}
+.btn.primary{background:var(--coral);color:#fff;box-shadow:0 8px 20px rgba(227,96,63,.28)}
+.btn.primary:hover{background:#CF5133}
+.btn.ghost{background:rgba(255,255,255,.7);color:var(--navy);border-color:var(--navy)}
+.scene{display:block;width:100%;height:auto;margin-top:-1rem}
+@media (prefers-reduced-motion:no-preference){
+  .sunglow{animation:glow 5s ease-in-out infinite alternate;transform-origin:980px 120px}
+  @keyframes glow{from{transform:scale(.94);opacity:.5}to{transform:scale(1.06);opacity:.85}}
+  .btn{transition:transform .15s ease,background .15s ease}.btn:hover{transform:translateY(-2px)}
+}
 
-.horizon{display:block;width:100%;height:auto;max-width:100%}
-.hero-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:2rem;align-items:center}
-.hero-logo{width:100%;max-width:340px;justify-self:end;aspect-ratio:1;border-radius:22px;background:#000;box-shadow:0 10px 30px rgba(0,0,0,.18);overflow:hidden}
-.hero-logo img{display:block;width:100%;height:100%;object-fit:contain}
-@media (max-width:760px){.hero-grid{grid-template-columns:1fr}.hero-logo{justify-self:start;max-width:220px}}
-.team-logo{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.6rem;padding:1rem 1.2rem;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.team-logo .chip{background:#fff;border-radius:10px;padding:.5rem .8rem;display:flex}
-.team-logo img{display:block;width:200px;max-width:100%;height:auto}
-.team-logo p{color:var(--muted);font-size:.95rem;flex:1 1 220px;margin:0}
-.foot-brand{display:flex;align-items:center;gap:.8rem}
-.foot-brand img{width:56px;height:56px;border-radius:10px;background:#000;flex:none}
+/* Trust strip */
+.trust{background:var(--leaf)}
+.trust .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem 1.6rem;padding-block:1.1rem;color:#fff;font-weight:700}
+.trust span{display:flex;align-items:center;gap:.6rem;min-width:0}
+.trust svg{flex:none}
 
-section{padding-block:3.2rem}
-.sec-head{display:grid;gap:.6rem;margin-bottom:1.8rem}
-.sec-head h2{font-size:clamp(1.6rem,3.6vw,2.3rem);font-weight:700}
-.sec-head p{color:var(--muted);max-width:60ch}
+section{padding-block:4rem}
+.sec-head{display:grid;gap:.6rem;margin-bottom:2rem;max-width:62ch}
+.sec-head h2{font-size:clamp(1.7rem,3.8vw,2.5rem);font-weight:700}
+.sec-head p{color:var(--muted)}
 
-.families{background:var(--surface);border-block:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
-.item{padding:1.2rem 1.25rem;border:1px solid var(--line);border-radius:14px;background:var(--bg);display:grid;gap:.4rem;min-width:0}
-.item h3{font-size:1.08rem;font-weight:500}
-.item p{color:var(--muted);font-size:.98rem}
-.item .ic{width:36px;height:36px;border-radius:10px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent)}
+/* Families */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+.item{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:grid;gap:.55rem;align-content:start;min-width:0;box-shadow:0 6px 18px rgba(22,64,110,.06)}
+.item h3{font-size:1.12rem;font-weight:700}
+.item p{color:var(--muted)}
+.ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff}
+.ic.coral{background:var(--coral)}.ic.sun{background:var(--sun)}.ic.leaf{background:var(--leaf)}.ic.sky{background:var(--sky)}
 
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.5rem;margin-top:2rem;counter-reset:s}
-.step{display:grid;gap:.35rem;min-width:0}
-.step b{font-family:var(--display);font-weight:700;font-size:1.05rem}
-.step b::before{counter-increment:s;content:counter(s);display:inline-grid;place-items:center;width:1.8rem;height:1.8rem;border-radius:50%;background:var(--brand);color:var(--brand-ink);font-size:.9rem;margin-right:.55rem}
-.step p{color:var(--muted);font-size:.98rem}
+/* How it works */
+.how{background:var(--sand)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.4rem;counter-reset:s}
+.step{display:grid;gap:.45rem;align-content:start;min-width:0;padding:1.4rem;border-radius:18px;background:var(--white);border-top:6px solid var(--sun)}
+.step:nth-child(2){border-top-color:var(--coral)}
+.step:nth-child(3){border-top-color:var(--leaf)}
+.step .n{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1;color:var(--navy);opacity:.18}
+.step h3{font-size:1.15rem}
+.step p{color:var(--muted)}
 
-.hiring .panel{display:grid;grid-template-columns:1.1fr 1fr;gap:2rem;align-items:start}
-@media (max-width:760px){.hiring .panel{grid-template-columns:1fr}}
+/* Hiring */
+.hiring{background:linear-gradient(135deg,#16406E 0%,#1E5A8F 60%,#2F6FC0 100%);color:#fff}
+.hiring .panel{display:grid;grid-template-columns:1.15fr 1fr;gap:2.4rem;align-items:center}
+@media (max-width:800px){.hiring .panel{grid-template-columns:1fr}}
+.hiring h2{color:#fff;font-size:clamp(1.7rem,3.8vw,2.5rem)}
+.hiring .eyebrow{color:var(--sun)}
+.hiring .intro{display:grid;gap:.7rem;margin-bottom:1.4rem}
+.hiring .intro p{color:#DCE7F5;max-width:56ch}
 .hiring ul{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
-.hiring li{display:flex;gap:.7rem;align-items:flex-start}
-.hiring li::before{content:"";flex:none;width:.7rem;height:.7rem;margin-top:.55rem;border-radius:3px;background:var(--accent);transform:rotate(45deg)}
-.callout{background:var(--brand);color:var(--brand-ink);border-radius:18px;padding:1.6rem;display:grid;gap:.9rem}
-.callout h3{font-size:1.4rem;font-weight:700}
-.callout .btn{background:var(--brand-ink);color:var(--brand);border-color:var(--brand-ink);justify-self:start}
+.hiring li{display:flex;gap:.75rem;align-items:flex-start}
+.hiring li svg{flex:none;margin-top:.25rem}
+.team-logo{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;margin-top:1.6rem}
+.team-logo .chip{background:#fff;border-radius:12px;padding:.55rem .85rem;display:flex}
+.team-logo img{display:block;width:190px;height:auto}
+.team-logo p{color:#DCE7F5;font-size:.95rem;flex:1 1 200px}
+.callout{background:#fff;color:var(--ink);border-radius:22px;padding:1.8rem;display:grid;gap:1rem;box-shadow:0 18px 40px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.callout::after{content:"";position:absolute;right:-40px;top:-40px;width:140px;height:140px;border-radius:50%;background:var(--sun);opacity:.18}
+.callout h3{font-size:1.45rem}
+.callout p{color:var(--muted)}
+.callout .btn{justify-self:start}
 
-.contact{background:var(--surface);border-top:1px solid var(--line)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem}
-.cinfo{display:grid;gap:.25rem;padding:1.1rem 1.2rem;border:1px solid var(--line);border-radius:14px;min-width:0}
-.cinfo .lbl{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.cinfo .val{font-weight:500;overflow-wrap:anywhere}
-.ph{background:var(--note);color:var(--note-ink);padding:0 .3rem;border-radius:4px}
-.socials{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
-.socials a{display:inline-flex;align-items:center;gap:.45rem;padding:.55rem .95rem;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:var(--ink);font-size:.95rem}
+/* Contact */
+.contact .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.1rem}
+.cinfo{display:grid;gap:.3rem;padding:1.4rem;border-radius:18px;background:var(--sand);min-width:0}
+.cinfo.main{background:var(--coral);color:#fff}
+.cinfo .lbl{font-family:var(--display);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;opacity:.85}
+.cinfo .val{font-family:var(--display);font-weight:700;font-size:1.5rem;overflow-wrap:anywhere}
+.cinfo .val a{color:inherit;text-decoration:none}
+.socials{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem}
+.socials a{display:inline-flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border:2px solid var(--line);border-radius:999px;text-decoration:none;color:var(--navy);font-weight:700;font-size:.95rem}
+.socials a:hover{border-color:var(--sky)}
 
-footer .wrap{padding-block:2rem;color:var(--muted);font-size:.88rem;display:grid;gap:.4rem}
-@media (prefers-reduced-motion:no-preference){.btn{transition:transform .15s ease}.btn:hover{transform:translateY(-1px)}}
+/* Footer */
+footer{background:var(--navy);color:#C9D6E8}
+footer .wrap{padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:1rem 2rem;flex-wrap:wrap;font-size:.92rem}
+.foot-brand{display:flex;align-items:center;gap:.85rem}
+.foot-brand img{width:56px;height:56px;border-radius:12px;background:#000;flex:none}
+.foot-brand b{color:#fff;font-family:var(--display)}
 </style>
 </head>
 <body>
+
+<div class="hero">
 <header class="top"><div class="wrap">
   <a class="mark" href="#top" aria-label="The Hart Group home">
-    <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--brand)"/><path d="M7 22 L17 11 L27 22" fill="none" stroke="var(--brand-ink)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="20" width="10" height="7" rx="1.5" fill="var(--accent)"/></svg>
+    <svg width="38" height="38" viewBox="0 0 38 38" aria-hidden="true"><rect width="38" height="38" rx="10" fill="#16406E"/><path d="M8 22 L19 11 L30 22" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><rect x="14" y="20" width="10" height="9" rx="2" fill="#F4A227"/></svg>
     The Hart Group
   </a>
-  <nav class="links" aria-label="Sections">
-    <a href="#families">For families</a>
-    <a href="#hiring">We're hiring</a>
-    <a href="#contact">Contact</a>
+  <nav class="nav" aria-label="Sections">
+    <a class="sec" href="#families">For families</a>
+    <a class="sec" href="#hiring">We're hiring</a>
+    <a class="sec" href="#contact">Contact</a>
+    <a class="call" href="tel:+17372755722">Call 737.275.5722</a>
   </nav>
 </div></header>
 
-<main id="top">
-  <div class="hero"><div class="wrap hero-grid">
-    <div style="display:grid;gap:1.5rem;min-width:0">
+<div id="top">
+  <div class="wrap hero-text">
     <span class="eyebrow">San Angelo, Texas</span>
-    <h1>Helping families protect what matters most.</h1>
+    <h1>Helping families protect <em>what matters most.</em></h1>
     <p class="lead">I'm Rick Hart, a licensed benefits representative. I sit down with families, explain their options in plain words, and help them put the right protection in place. And we're growing, so if you want a career helping people, I'd like to talk.</p>
     <div class="ctas">
       <a class="btn primary" href="#contact">Book a free benefits review</a>
       <a class="btn ghost" href="#hiring">Join the team</a>
     </div>
-    </div>
-    <div class="hero-logo"><img src="images/ao-globe-life-logo.jpg" width="447" height="447" alt="AO Globe Life. Protecting families. Building futures."></div>
-  </div></div>
+  </div>
 
-  <svg class="horizon" viewBox="0 0 1200 90" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 70 L120 58 L210 64 L330 40 L420 52 L520 34 L640 50 L760 30 L860 46 L980 38 L1090 54 L1200 44 L1200 90 L0 90 Z" fill="var(--accent-soft)"/>
-    <path d="M0 80 L160 72 L300 78 L470 62 L610 74 L780 60 L930 72 L1080 64 L1200 70 L1200 90 L0 90 Z" fill="var(--line)"/>
-    <circle cx="905" cy="30" r="14" fill="var(--accent)"/>
+  <svg class="scene" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax meet" role="img" aria-label="Sunrise over West Texas hills, with a home and a family holding hands">
+    <circle class="sunglow" cx="980" cy="120" r="100" fill="#FFC861" opacity=".6"/>
+    <circle cx="980" cy="120" r="56" fill="#F4A227"/>
+    <path d="M430 92 q9 -8 18 0 q9 -8 18 0" fill="none" stroke="#16406E" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+    <path d="M492 70 q7 -6 14 0 q7 -6 14 0" fill="none" stroke="#16406E" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+    <path d="M0 200 C150 160 300 190 450 172 S750 140 900 166 S1100 150 1200 160 L1200 340 L0 340 Z" fill="#F6C58E"/>
+    <path d="M0 250 C200 214 380 240 560 226 S900 200 1200 232 L1200 340 L0 340 Z" fill="#8CC46F"/>
+    <!-- tree -->
+    <rect x="474" y="196" width="9" height="36" rx="3" fill="#6B4B2E"/>
+    <circle cx="466" cy="190" r="20" fill="#4E9A4F"/><circle cx="490" cy="184" r="22" fill="#57A658"/><circle cx="478" cy="172" r="19" fill="#62B061"/>
+    <!-- home -->
+    <rect x="577" y="192" width="70" height="40" rx="2" fill="#FFFFFF"/>
+    <path d="M566 195 L612 160 L658 195" fill="#16406E"/>
+    <rect x="605" y="209" width="14" height="23" rx="2" fill="#E3603F"/>
+    <rect x="584" y="202" width="14" height="12" rx="2" fill="#FFC861"/>
+    <rect x="626" y="202" width="14" height="12" rx="2" fill="#FFC861"/>
+    <path d="M0 300 C220 264 420 290 640 280 S1000 254 1200 276 L1200 340 L0 340 Z" fill="#3F9A4C"/>
+    <!-- family holding hands -->
+    <g fill="#16406E">
+      <circle cx="800" cy="186" r="11"/><rect x="788" y="199" width="24" height="76" rx="11"/>
+      <circle cx="846" cy="193" r="10"/><rect x="835" y="205" width="22" height="70" rx="10"/>
+      <circle cx="885" cy="222" r="8"/><rect x="876" y="232" width="18" height="43" rx="8"/>
+      <circle cx="914" cy="234" r="7"/><rect x="906" y="243" width="16" height="32" rx="7"/>
+    </g>
+    <g stroke="#16406E" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M811 232 L836 236"/><path d="M856 238 L877 247"/><path d="M893 251 L907 256"/>
+    </g>
+    <path d="M0 322 C300 300 700 318 1200 300 L1200 340 L0 340 Z" fill="#358544"/>
   </svg>
+</div>
+</div>
 
-  <section class="families" id="families"><div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">For families</span>
-      <h2>Coverage that makes sense for your household</h2>
-      <p>No pressure and no jargon. We look at what you already have, find the gaps, and talk through what would actually help.</p>
-    </div>
-    <div class="grid">
-      <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 L17 5 V10 C17 14 14 17 10 18 C6 17 3 14 3 10 V5 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><h3>Life insurance</h3><p>Protect the people who count on your paycheck.</p></div>
-      <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3 V17 M3 10 H17" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></div><h3>Accident protection</h3><p>Help with the bills that pile up after an injury.</p></div>
-      <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="6" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 6 V4 H13 V6" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><h3>Income protection</h3><p>Keep money coming in if you can't work for a while.</p></div>
-      <div class="item"><div class="ic"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17 C4 13 2 10 2 7 A4 4 0 0 1 10 5 A4 4 0 0 1 18 7 C18 10 16 13 10 17 Z" fill="none" stroke="currentColor" stroke-width="2"/></svg></div><h3>Living benefits</h3><p>Options that can help while you're still here, not only after.</p></div>
-    </div>
-    <div class="steps" aria-label="How it works">
-      <div class="step"><b>Reach out</b><p>Call, text or message me on social. Pick a time that works for you.</p></div>
-      <div class="step"><b>Free benefits review</b><p>About an hour, by video or in person. I explain everything in plain words.</p></div>
-      <div class="step"><b>You decide</b><p>You choose what fits your family and budget. I'm there for questions after.</p></div>
-    </div>
-  </div></section>
+<main>
 
-  <section class="hiring" id="hiring"><div class="wrap">
-    <div class="panel">
-      <div>
-        <div class="sec-head">
-          <span class="eyebrow">We're hiring</span>
-          <h2>Build a career helping families</h2>
-          <p>We're looking for people who like talking with others and want work that matters. You'll learn from a team that trains and mentors new agents every week.</p>
-        </div>
-        <ul>
-          <li>Training and mentorship from people who've done the job</li>
-          <li>Work with families who want someone they can trust</li>
-          <li>A team that shows up, practices together and celebrates wins</li>
-        </ul>
-        <div class="team-logo">
-          <span class="chip"><img src="images/globe-life-american-income-division-logo.png" width="738" height="231" alt="Globe Life, American Income Division"></span>
-          <p>Our team is part of Globe Life's American Income Division.</p>
-        </div>
-      </div>
-      <aside class="callout">
-        <h3>Curious? Let's talk.</h3>
-        <p>Send me a message with your name, where you're located and a little about yourself. I'll reach out to set up a short call.</p>
-        <a class="btn" href="#contact">Contact Rick</a>
-      </aside>
-    </div>
-  </div></section>
+<div class="trust"><div class="wrap">
+  <span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2 L19 5 V10 C19 15 15.5 18.5 11 20 C6.5 18.5 3 15 3 10 V5 Z" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M7.5 11 L10 13.5 L14.5 8.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Licensed in Texas</span>
+  <span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="5" width="13" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M15 9 L20 6 V16 L15 13" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/></svg>Free reviews by video or in person</span>
+  <span><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="8.5" fill="none" stroke="#fff" stroke-width="2.2"/><path d="M2.5 11 H19.5 M11 2.5 C14 6 14 16 11 19.5 M11 2.5 C8 6 8 16 11 19.5" fill="none" stroke="#fff" stroke-width="1.8"/></svg>With AO Globe Life</span>
+</div></div>
 
-  <section class="contact" id="contact"><div class="wrap">
-    <div class="sec-head">
-      <span class="eyebrow">Contact</span>
-      <h2>Get in touch</h2>
-      <p>Whether you want a benefits review or want to hear about joining the team, reach out the way that's easiest for you.</p>
+<section id="families"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">For families</span>
+    <h2>Coverage that makes sense for your household</h2>
+    <p>No pressure and no jargon. We look at what you already have, find the gaps, and talk through what would actually help.</p>
+  </div>
+  <div class="grid">
+    <div class="item"><div class="ic coral"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 C5 15.5 2.5 12 2.5 8.5 A4.6 4.6 0 0 1 12 6.3 A4.6 4.6 0 0 1 21.5 8.5 C21.5 12 19 15.5 12 20 Z" fill="#fff"/></svg></div><h3>Life insurance</h3><p>Protect the people who count on your paycheck.</p></div>
+    <div class="item"><div class="ic sun"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 V20 M4 12 H20" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></div><h3>Accident protection</h3><p>Help with the bills that pile up after an injury.</p></div>
+    <div class="item"><div class="ic leaf"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M8.5 7 V5 H15.5 V7" fill="none" stroke="#fff" stroke-width="2.4"/></svg></div><h3>Income protection</h3><p>Keep money coming in if you can't work for a while.</p></div>
+    <div class="item"><div class="ic sky"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 C15 7 17 9 17 13 A5 5 0 0 1 7 13 C7 9 9 7 12 3 Z" fill="#fff"/><path d="M12 21 V14" stroke="#2F6FC0" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Living benefits</h3><p>Options that can help while you're still here, not only after.</p></div>
+  </div>
+</div></section>
+
+<section class="how"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">How it works</span>
+    <h2>Three simple steps</h2>
+  </div>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><h3>Reach out</h3><p>Call, text or message me on social. Pick a time that works for you.</p></div>
+    <div class="step"><span class="n">2</span><h3>Free benefits review</h3><p>About an hour, by video or in person. I explain everything in plain words.</p></div>
+    <div class="step"><span class="n">3</span><h3>You decide</h3><p>You choose what fits your family and budget. I'm there for questions after.</p></div>
+  </div>
+</div></section>
+
+<section class="hiring" id="hiring"><div class="wrap panel">
+  <div>
+    <div class="intro">
+      <span class="eyebrow">We're hiring</span>
+      <h2>Build a career helping families</h2>
+      <p>We're looking for people who like talking with others and want work that matters. You'll learn from a team that trains and mentors new agents every week.</p>
     </div>
-    <div class="cards">
-      <div class="cinfo"><span class="lbl">Call or text</span><span class="val">737.275.5722</span></div>
-      <div class="cinfo"><span class="lbl">Based in</span><span class="val">San Angelo, Texas</span></div>
+    <ul>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#F4A227"/><path d="M6.5 11.2 L9.5 14 L15.5 8" fill="none" stroke="#16406E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Training and mentorship from people who've done the job</li>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#F4A227"/><path d="M6.5 11.2 L9.5 14 L15.5 8" fill="none" stroke="#16406E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Work with families who want someone they can trust</li>
+      <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#F4A227"/><path d="M6.5 11.2 L9.5 14 L15.5 8" fill="none" stroke="#16406E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>A team that shows up, practices together and celebrates wins</li>
+    </ul>
+    <div class="team-logo">
+      <span class="chip"><img src="images/globe-life-american-income-division-logo.png" width="738" height="231" alt="Globe Life, American Income Division"></span>
+      <p>Our team is part of Globe Life's American Income Division.</p>
     </div>
-    <div class="socials" aria-label="Social pages">
-      <a href="https://www.facebook.com/profile.php?id=61596839018428" target="_blank" rel="noopener">Facebook: The Hart Group</a>
-      <a href="https://www.instagram.com/rick.hart.ao/" target="_blank" rel="noopener">Instagram: @rick.hart.ao</a>
-      <a href="https://www.linkedin.com/company/rick-hart-agency" target="_blank" rel="noopener">LinkedIn: The Hart Group</a>
-    </div>
-  </div></section>
+  </div>
+  <aside class="callout">
+    <h3>Curious? Let's talk.</h3>
+    <p>Send me a message with your name, where you're located and a little about yourself. I'll reach out to set up a short call.</p>
+    <a class="btn primary" href="#contact">Contact Rick</a>
+  </aside>
+</div></section>
+
+<section class="contact" id="contact"><div class="wrap">
+  <div class="sec-head">
+    <span class="eyebrow">Contact</span>
+    <h2>Get in touch</h2>
+    <p>Whether you want a benefits review or want to hear about joining the team, reach out the way that's easiest for you.</p>
+  </div>
+  <div class="cards">
+    <div class="cinfo main"><span class="lbl">Call or text</span><span class="val"><a href="tel:+17372755722">737.275.5722</a></span></div>
+    <div class="cinfo"><span class="lbl">Based in</span><span class="val">San Angelo, Texas</span></div>
+  </div>
+  <div class="socials" aria-label="Social pages">
+    <a href="https://www.facebook.com/profile.php?id=61596839018428" target="_blank" rel="noopener">Facebook: The Hart Group</a>
+    <a href="https://www.instagram.com/rick.hart.ao/" target="_blank" rel="noopener">Instagram: @rick.hart.ao</a>
+    <a href="https://www.linkedin.com/company/rick-hart-agency" target="_blank" rel="noopener">LinkedIn: The Hart Group</a>
+  </div>
+</div></section>
 </main>
 
 <footer><div class="wrap">
-  <span class="foot-brand"><img src="images/ao-globe-life-logo.jpg" width="56" height="56" alt="AO Globe Life logo"><span>The Hart Group · Licensed in Texas<br>Benefits representative with AO Globe Life</span></span>
+  <span class="foot-brand"><img src="images/ao-globe-life-logo.jpg" width="56" height="56" alt="AO Globe Life logo"><span><b>The Hart Group</b> · Licensed in Texas<br>Benefits representative with AO Globe Life</span></span>
   <span>© 2026 The Hart Group</span>
 </div></footer>
 </body>
