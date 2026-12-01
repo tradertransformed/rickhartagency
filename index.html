@@ -78,12 +78,14 @@ section{padding-block:4rem}
 .sec-head p{color:var(--muted)}
 
 /* Families */
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem}
+@media (max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
 .item{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:1.4rem;display:grid;gap:.55rem;align-content:start;min-width:0;box-shadow:0 6px 18px rgba(22,64,110,.06)}
 .item h3{font-size:1.12rem;font-weight:700}
 .item p{color:var(--muted)}
 .ic{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;color:#fff}
-.ic.coral{background:var(--coral)}.ic.sun{background:var(--sun)}.ic.leaf{background:var(--leaf)}.ic.sky{background:var(--sky)}.ic.plum{background:#7A4FA0}
+.ic.coral{background:var(--coral)}.ic.sun{background:var(--sun)}.ic.leaf{background:var(--leaf)}.ic.sky{background:var(--sky)}.ic.plum{background:#7A4FA0}.ic.navy{background:var(--navy)}
 
 /* How it works */
 .how{background:var(--sand)}
@@ -104,7 +106,9 @@ section{padding-block:4rem}
 .hiring .intro{display:grid;gap:.8rem;margin-bottom:2rem;max-width:68ch}
 .hiring .intro p{color:#DCE7F5}
 .hiring .intro p.big{font-size:1.18rem;color:#fff;line-height:1.6}
-.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-bottom:2.6rem}
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin-bottom:2.6rem}
+@media (max-width:900px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.perks{grid-template-columns:1fr}}
 .perk{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:1.3rem;display:grid;gap:.45rem;align-content:start;min-width:0}
 .perk h3{color:#fff;font-size:1.1rem}
 .perk p{color:#DCE7F5}
@@ -116,6 +120,8 @@ section{padding-block:4rem}
 .join .n{flex:none;width:36px;height:36px;border-radius:50%;background:var(--sun);color:var(--navy);font-family:var(--display);font-weight:800;display:grid;place-items:center}
 .join b{color:#fff}
 .join div{color:#DCE7F5;padding-top:.35rem}
+.join a{color:#FFC861;font-weight:700}
+.hiring .intro p.rally{color:var(--sun);font-family:var(--display);font-weight:700;font-size:1.25rem}
 .hiring ul{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
 .hiring li{display:flex;gap:.75rem;align-items:flex-start}
 .hiring li svg{flex:none;margin-top:.25rem}
@@ -168,7 +174,7 @@ footer .wrap{padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px));dis
   <div class="wrap hero-text">
     <span class="eyebrow">San Angelo, Texas</span>
     <h1>Helping families protect <em>what matters most.</em></h1>
-    <p class="lead">I'm Rick Hart, a licensed benefits representative. I meet with families, explain their options in plain words, and help them put the right protection in place. And we're growing, so if you want a career helping people, I'd like to talk.</p>
+    <p class="lead">We're <b>The Hart Group</b>, a team of licensed benefits representatives with AO Globe Life, on a mission to see every family protected. We explain your options in plain words and help you lock in real protection. And we're growing fast, so if you want a career that changes lives, come build it with us.</p>
     <div class="ctas">
       <a class="btn primary" href="#contact">Book your Free Family Coverage &amp; Benefits Review</a>
       <a class="btn ghost" href="#hiring">We're hiring: join the team</a>
@@ -223,6 +229,7 @@ footer .wrap{padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px));dis
   </div>
   <div class="grid">
     <div class="item"><div class="ic coral"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20 C5 15.5 2.5 12 2.5 8.5 A4.6 4.6 0 0 1 12 6.3 A4.6 4.6 0 0 1 21.5 8.5 C21.5 12 19 15.5 12 20 Z" fill="#fff"/></svg></div><h3>Life insurance</h3><p>Protect the people who count on your paycheck.</p></div>
+    <div class="item"><div class="ic navy"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="3.2" fill="#fff"/><circle cx="7.6" cy="10.6" r="3.2" fill="#fff"/><circle cx="16.4" cy="10.6" r="3.2" fill="#fff"/><circle cx="9.3" cy="15.4" r="3.2" fill="#fff"/><circle cx="14.7" cy="15.4" r="3.2" fill="#fff"/><circle cx="12" cy="11.8" r="2.3" fill="#F4A227"/></svg></div><h3>Burial insurance</h3><p>Covers final expenses so your family isn't left with the bill.</p></div>
     <div class="item"><div class="ic sun"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 V20 M4 12 H20" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></div><h3>Accident protection</h3><p>Help with the bills that pile up after an injury.</p></div>
     <div class="item"><div class="ic leaf"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2.5" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M8.5 7 V5 H15.5 V7" fill="none" stroke="#fff" stroke-width="2.4"/></svg></div><h3>Income protection</h3><p>Keep money coming in if you can't work for a while.</p></div>
     <div class="item"><div class="ic sky"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 C15 7 17 9 17 13 A5 5 0 0 1 7 13 C7 9 9 7 12 3 Z" fill="#fff"/><path d="M12 21 V14" stroke="#2F6FC0" stroke-width="2" stroke-linecap="round"/></svg></div><h3>Living benefits</h3><p>Options that can help while you're still here, not only after.</p></div>
@@ -247,23 +254,26 @@ footer .wrap{padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px));dis
     <span class="eyebrow">Join The Hart Group</span>
     <h2>Build a career helping families</h2>
     <p class="big">Most families have never had anyone take the time to explain their coverage to them. When you join us, you become that person. You help a parent know their kids are protected, and you build something of your own while you do it.</p>
-    <p>We're growing our team across Texas this winter, and we'd love for you to be part of it.</p>
+    <p class="rally">We're growing across Texas and the nation, and there's a seat on this team with your name on it. Come be part of it!</p>
   </div>
   <div class="perks">
-      <div class="perk"><span class="dot sun"></span><h3>Work from home</h3><p>This is a remote role, so you can do it from anywhere in Texas.</p></div>
+      <div class="perk"><span class="dot sun"></span><h3>Work from home</h3><p>It's a remote role, so your office is wherever you are.</p></div>
       <div class="perk"><span class="dot coral"></span><h3>No experience needed</h3><p>We train you from the ground up. Bring a good attitude and a heart for people.</p></div>
       <div class="perk"><span class="dot leaf"></span><h3>Get licensed for less</h3><p>We point you to a discounted online licensing course to get you started.</p></div>
       <div class="perk"><span class="dot sky"></span><h3>A team in your corner</h3><p>Training every week, mentors who've done the job, and a team that celebrates every win.</p></div>
       <div class="perk"><span class="dot sun"></span><h3>Your effort, your income</h3><p>It's full-time and commission based, so what you earn grows with the families you help.</p></div>
       <div class="perk"><span class="dot coral"></span><h3>Grow into a leader</h3><p>Learn the business, then build and lead a team of your own.</p></div>
+        <div class="perk"><span class="dot leaf"></span><h3>No cold calling</h3><p>We hand you warm leads, and once you're trained you'll learn to gather your own.</p></div>
+      <div class="perk"><span class="dot sky"></span><h3>Backed by Globe Life</h3><p>Represent a name working families have trusted for decades.</p></div>
   </div>
   <div class="panel">
     <div>
       <h3 class="sub">Your first steps</h3>
       <ol class="join">
-        <li><span class="n">1</span><div><b>Reach out.</b> Call or text Rick with your name, where you're located and a little about yourself.</div></li>
+        <li><span class="n">1</span><div><b>Send us your resume.</b> Message us on <a href="https://www.facebook.com/thehartgroup.life" target="_blank" rel="noopener">Facebook</a> or <a href="https://www.linkedin.com/company/thehartgroup-life" target="_blank" rel="noopener">LinkedIn</a>: tap Message, say hi and attach your resume. No resume yet? Tell us a little about yourself, or call or text 737.275.5722.</div></li>
         <li><span class="n">2</span><div><b>Have a short call.</b> We talk about the role and answer every question you have.</div></li>
-        <li><span class="n">3</span><div><b>Get licensed and trained.</b> Start the licensing course and learn alongside the team.</div></li>
+        <li><span class="n">3</span><div><b>Meet us on Zoom.</b> If you're a fit, we'll invite you to a second interview. If it goes well, onboarding starts right away.</div></li>
+        <li><span class="n">4</span><div><b>Get licensed and trained.</b> Start the licensing course and learn alongside your team and from some of the top sales reps in the country.</div></li>
       </ol>
       <div class="team-logo">
         <span class="chip"><img src="images/globe-life-american-income-division-logo.png" width="738" height="231" alt="Globe Life, American Income Division"></span>
@@ -271,8 +281,8 @@ footer .wrap{padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px));dis
       </div>
     </div>
     <aside class="callout">
-      <h3>Ready to make a difference?</h3>
-      <p>If you like people and want work that matters, let's talk. One call is all it takes to start.</p>
+      <h3>Your new career starts with one message.</h3>
+      <p>Warm leads, real training and a team that wants you to win. If you love people and want work that matters, this is your sign. Don't wait on it.</p>
       <a class="btn primary" href="tel:+17372755722">Call or text Rick: 737.275.5722</a>
     </aside>
   </div>
@@ -291,7 +301,7 @@ footer .wrap{padding-block:2rem calc(2rem + env(safe-area-inset-bottom,0px));dis
   <div class="socials" aria-label="Social pages">
     <a href="https://www.facebook.com/thehartgroup.life" target="_blank" rel="noopener">Facebook: The Hart Group</a>
     <a href="https://www.instagram.com/rick.hart.ao/" target="_blank" rel="noopener">Instagram: @rick.hart.ao</a>
-    <a href="https://www.linkedin.com/company/rick-hart-agency" target="_blank" rel="noopener">LinkedIn: The Hart Group</a>
+    <a href="https://www.linkedin.com/company/thehartgroup-life" target="_blank" rel="noopener">LinkedIn: The Hart Group</a>
   </div>
 </div></section>
 </main>
