@@ -147,12 +147,12 @@ a{color:var(--sky)}
 </form>
 </div>
 <script>
-// Social links can add ?src=facebook (or instagram, linkedin, tiktok, youtube, x) to pre-pick the source.
+// Social links can add ?src=facebook or Vidflow's ?utm_source=facebook (or instagram, linkedin, tiktok, youtube, x) to pre-pick the source.
 (function(){
-  var p=new URLSearchParams(location.search), s=(p.get('src')||'').toLowerCase();
+  var p=new URLSearchParams(location.search), s=(p.get('src')||p.get('utm_source')||'').toLowerCase();
   if(!s) return;
   document.getElementById('link').value=s;
-  var map={facebook:'Facebook',fb:'Facebook',instagram:'Instagram',ig:'Instagram',linkedin:'LinkedIn',tiktok:'TikTok',youtube:'YouTube',x:'X',referral:'A friend or referral'};
+  var map={facebook:'Facebook',fb:'Facebook',instagram:'Instagram',ig:'Instagram',linkedin:'LinkedIn',tiktok:'TikTok',youtube:'YouTube',x:'X',twitter:'X',threads:'Instagram',referral:'A friend or referral'};
   if(map[s]) document.getElementById('source').value=map[s];
 })();
 </script>
